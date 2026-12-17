@@ -2,8 +2,8 @@
 
 Paste a block of text, get the few sentences that carry it.
 
-**Live demo:** LEDE_URL_PLACEHOLDER
-**API docs:** LEDE_URL_PLACEHOLDER/docs
+**Live demo:** https://lede-ymgq.onrender.com
+**API docs:** https://lede-ymgq.onrender.com/docs
 
 ![The app after summarising](docs/images/lede.png)
 
