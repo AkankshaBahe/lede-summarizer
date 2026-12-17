@@ -3,6 +3,9 @@
 Paste a block of text, get the few sentences that carry it.
 
 **Live demo:** https://lede-ymgq.onrender.com
+
+**First load:** free hosting sleeps after a quiet spell, so the first visit can take up to a minute. After that it is quick.
+
 **API docs:** https://lede-ymgq.onrender.com/docs
 
 ![The app after summarising](docs/images/lede.png)
@@ -101,7 +104,7 @@ Environment: `OPENAI_API_KEY` (optional), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TIME
 ## Deployment
 
 `Dockerfile` runs `uvicorn` on `$PORT`, so the same image works on any container host. The live demo
-runs on a free instance, which sleeps when idle and takes a few seconds to wake.
+runs on a free instance, which sleeps when idle: the first request can take up to a minute to wake, then it is quick.
 
 ## What I would add next
 
