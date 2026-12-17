@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lede — summarise any block of text</title>
+    <meta name="description" content="Paste text, get a short summary. Extractive by default, LLM-backed when a key is configured." />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <h1>Lede</h1>
+        <p class="tagline">Paste text, get the few sentences that carry it.</p>
+        <p class="engine" id="engine">engine: checking…</p>
+      </header>
+
+      <section class="panel">
+        <label class="field">
+          <span>Your text</span>
+          <textarea id="input" rows="10" placeholder="Paste an article, meeting notes, a long email…">The city council approved the new bus network on Tuesday after two years of consultation. The plan cuts eleven routes that carry fewer than forty passengers a day and adds four express services between the northern suburbs and the hospital district. Councillors said the changes would save about 2.4 million euros a year, money that will go towards later bus frequency. Critics of the plan argued that the routes being cut are the only service for older residents who cannot drive. The council promised a dial-a-ride service for those neighbourhoods starting in March. The new timetable takes effect in September.</textarea>
+        </label>
+
+        <div class="controls">
+          <label class="field inline">
+            <span>Sentences</span>
+            <input id="length" type="number" min="1" max="8" value="3" />
+          </label>
+          <button id="go" type="button">Summarise</button>
+        </div>
+
+        <p class="error" id="error" hidden></p>
+
+        <div class="result" id="result" hidden>
+          <div class="result-head">
+            <span id="method" class="badge"></span>
+            <span id="stats" class="stats"></span>
+          </div>
+          <p id="summary"></p>
+          <button id="copy" type="button" class="ghost">Copy summary</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Nothing is stored: the text you paste is summarised in memory and discarded.
+          <a href="/docs">API docs</a>
+        </p>
+      </footer>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
